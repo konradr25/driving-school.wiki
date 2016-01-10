@@ -3,7 +3,12 @@
 Może być lista pracowników z podziałem na stanowiska: Dyrektor, Instruktorzy, Starsi instruktorzy, Pracownicy administracyjni. Sortowanie wg nazwiska. Zapytanie zwróci wszystkich pracowników przypisanych do oddziału, później trzeba przefiltrować po typie już w Javie:  
 `SELECT * FROM pracownicy WHERE OddzialID={id_oddziału}`
 
-# Pracownik
+# Pracownicy
+## Lista
+Tutaj, oprócz listy pracowników (Imię, Nazwisko, Stanowisko), powinien znaleźć się przycisk "Wypłać wynagrodzenia", który robi coś takiego dla każdego z pracowników w bazie:  
+`INSERT INTO wynagrodzenia (Data, Kwota, StanowiskoID, PracownikID)
+SELECT NOW(), s.Wynagrodzenie, p.StanowiskoID, p.PracownikID FROM pracownicy as p LEFT JOIN stanowiska as s ON p.StanowiskoID=s.StanowiskoID`
+
 Dane pracownika:  
 `SELECT * FROM pracownicy WHERE PracownikID={id_pracownika}`
 
