@@ -1,0 +1,25 @@
+# Ośrodek
+`SELECT * FROM oddzialy WHERE OddzialID={id_oddziału}`  
+Może być lista pracowników z podziałem na stanowiska: Dyrektor, Instruktorzy, Starsi instruktorzy, Pracownicy administracyjni. Sortowanie wg nazwiska. Zapytanie zwróci wszystkich pracowników przypisanych do oddziału, później trzeba przefiltrować po typie już w Javie:  
+`SELECT * FROM pracownicy WHERE OddzialID={id_oddziału}`
+
+# Pracownik
+Dane pracownika:  
+`SELECT * FROM pracownicy WHERE PracownikID={id_pracownika}`
+
+# Klient
+Tutaj wypadałoby dodać zakładki.
+## Dane osobowe klienta wraz z notatką z rozmowy wstępnej
+`SELECT * FROM klienci WHERE KlientID={id_klienta}`
+## Umiejętności
+Checkboxy z możliwymi umiejętnościami. Zaznaczone te, które są zaliczone:  
+`SELECT u.Opis, IF(uk.UmiejetnoscKlientaID IS NULL, 0, 1) as "Zaliczone" FROM umiejetnosci as u LEFT JOIN umiejetnosci_klientow as uk ON u.UmiejetnoscID=uk.UmiejetnoscID AND uk.KlientID={id_klienta}`
+## Egzaminy
+Lista egzaminów danego klienta z możliwością przejścia do szczegółów egzaminu:  
+`SELECT * FROM egzaminy WHERE KlientID={id_klienta}`
+
+# Egzamin
+Dane egzaminu. Przyda się tutaj taki mini formularz: checkbox "Zdany/Nie zdany" i jeśli jest nie zdany, to pojawia się pole tekstowe na opis. Później update:  
+`UPDATE egzaminy SET CzyZdany={1 lub 0}, Notatka={'treść' lub NULL}`
+
+# 
