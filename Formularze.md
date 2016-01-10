@@ -18,6 +18,14 @@ Jeżeli wybierzemy instruktora lub starszego instruktora, pojawia się lista roz
 Typ: teoretyczny, praktyczny.
 Listy rozwijane: Rodzaj, Klient, Instruktor (może być puste), Ośrodek.
 
+# Rezerwacje
+Po wyborze typu rezerwacji pojawiają się odpowiednie pola (lub blokują te, które nie występują w danym typie rezerwacji):  
+* Lekcja: licznik, samochód, instruktor, klient
+* Spotkanie: instruktor, klient
+* Prywatna: licznik, samochód, instruktor
+* Naprawa: notatka, licznik, samochód, instruktor, warsztat
+* Przegląd: licznik, samochód, instruktor, warsztat
+
 # Klienci
 Zwykły formularz z danymi jak w bazie.
 
