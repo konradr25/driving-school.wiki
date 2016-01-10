@@ -9,7 +9,7 @@ Tutaj, oprócz listy pracowników (Imię, Nazwisko, Stanowisko), powinien znale�
 `INSERT INTO wynagrodzenia (Data, Kwota, StanowiskoID, PracownikID)
 SELECT NOW(), s.Wynagrodzenie, p.StanowiskoID, p.PracownikID FROM pracownicy as p LEFT JOIN stanowiska as s ON p.StanowiskoID=s.StanowiskoID`
 
-Dane pracownika:  
+## Dane pracownika  
 `SELECT * FROM pracownicy WHERE PracownikID={id_pracownika}`
 
 # Klient
@@ -27,4 +27,13 @@ Lista egzaminów danego klienta z możliwością przejścia do szczegółów egz
 Dane egzaminu. Przyda się tutaj taki mini formularz: checkbox "Zdany/Nie zdany" i jeśli jest nie zdany, to pojawia się pole tekstowe na opis. Później update:  
 `UPDATE egzaminy SET CzyZdany={1 lub 0}, Notatka={'treść' lub NULL}`
 
-# 
+# Rezerwacja
+Wyświetlanie danych rezerwacji.  
+## Spotkanie
+Dodatkowe pole na opis rozmowy wstępnej.
+## Lekcja
+Po każdej lekcji instruktor ma obowiązek spisać, ile przejechał i ile zużył paliwa (w profesjonalnym systemie zapisywałby to jakiś automat).  
+Dodatkowe pole na przebieg i paliwo (float). Po kliknięciu "Zapisz", najpierw dodajemy licznik do bazy:  
+`INSERT INTO liczniki (Przebieg, Paliwo, SamochodID) VALUES ({przebieg}, {paliwo}, {id_samochodu})`  
+zapamiętujemy ID wstawionego wiersza, a później dopiero zapisujemy dane lekcji:  
+`UPDATE rezerwacje SET LicznikID={id_licznika} WHERE RezerwacjaID={id_rezerwacji}`
