@@ -15,6 +15,7 @@ Jeżeli wybierzemy instruktora lub starszego instruktora, pojawia się lista roz
 `SELECT * FROM samochody WHERE InstruktorID IS NULL`
 
 # Egzaminy
+Typ: teoretyczny, praktyczny.
 Listy rozwijane: Rodzaj, Klient, Instruktor (może być puste), Ośrodek.
 
 # Klienci
